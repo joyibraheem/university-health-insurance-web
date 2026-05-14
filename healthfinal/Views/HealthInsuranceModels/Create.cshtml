@@ -1,0 +1,66 @@
+﻿@model UniversityHealthInsurance.Models.HealthInsuranceModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>HealthInsuranceModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <!-- عرض الأخطاء في الفورم -->
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="text-danger">
+                <ul>
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()  <!-- ده مهم للتأكد من حماية الفورم ضد الهجمات -->
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- قم بإزالة الجزء الخاص بـ UserID بما أن الـ Controller بيحددها من الـ Session -->
+
+            <div class="form-group">
+                <label asp-for="PolicyDetails" class="control-label"></label>
+                <input asp-for="PolicyDetails" class="form-control" />
+                <span asp-validation-for="PolicyDetails" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ExpiryDate" class="control-label"></label>
+                <input asp-for="ExpiryDate" class="form-control" type="date" />
+                <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Status" class="control-label"></label>
+                <input asp-for="Status" class="form-control" />
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

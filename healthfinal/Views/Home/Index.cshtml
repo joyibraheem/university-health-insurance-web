@@ -1,0 +1,187 @@
+﻿@{
+    ViewData["Title"] = "HealthCare+ Home";
+    
+    if (!User.Identity.IsAuthenticated)
+    {
+        Layout = "_LandingLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+}
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="text-center">
+        <h1 class="display-4">Welcome to Joy Health</h1>
+        <p>Your comprehensive health management platform</p>
+    </div>
+}
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, #e0f2f1, #ffffff);
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #26c6da, #00acc1);
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+        border-bottom-left-radius: 80px;
+        border-bottom-right-radius: 80px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: auto;
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        padding: 60px 40px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+        cursor: pointer;
+    }
+
+        .card a {
+            text-decoration: underline;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00796b;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: #555;
+        }
+
+        .card i {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #00acc1;
+        }
+
+     fadeInDown {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    fadeInUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+</style>
+
+<div class="hero">
+    <h1>Welcome to HealthCare+</h1>
+    <p>Your smart healthcare assistant. Book consultations, get alerts, and more — all in one place.</p>
+</div>
+
+<div class="features">
+    <div class="card">
+        <i class="fas fa-user-shield"></i>
+        <a  asp-controller="UserModels" asp-action="Index">
+        <h3>User Access</h3>
+        <p>Login securely and manage your health profile anytime.</p>
+        </a>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-file-medical"></i>
+        <h3>Health Insurance</h3>
+        <p>View and manage your health insurance plans with ease.</p>
+        <a class="nav-link text-white" asp-controller="HealthInsuranceModels" asp-action="HealthInsuranceManagement">Health Insurance Management</a>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-video"></i>
+        <h3>Consult a Doctor</h3>
+        <p>Join video consultations with verified professionals.</p>
+        <a class="nav-link text-white" asp-controller="DoctorModels" asp-action="Index">View Doctors</a>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-share-alt"></i>
+        <h3>Social Login</h3>
+        <p>Log in quickly with your social media accounts.</p>
+        <a class="nav-link text-white" asp-controller="Home" asp-action="Login">Logins</a>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-bell"></i>
+        <h3>Health Alerts</h3>
+        <p>Never miss a vaccination or check-up reminder again.</p>
+        <a class="nav-link text-white" asp-controller="PreventiveHealthAlertModels" asp-action="Index">Health Alerts</a>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-bell-concierge"></i>
+        <h3>Notifications</h3>
+        <p>Get notified of all your activities in real time.</p>
+        <a class="nav-link text-white" asp-controller="NotificationModels" asp-action="NotificationsAlerts"> Notifications And Alerts</a>
+    </div>
+    <div class="card">
+        <i class="fas fa-bell-concierge"></i>
+        <h3>Notifications</h3>
+        <p>Get notified of all your activities in real time.</p>
+        <a class="nav-link text-white" asp-controller="homeUser" asp-action="homeUser"> home User </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/yourkitcode.js" crossorigin="anonymous"></script>
+}

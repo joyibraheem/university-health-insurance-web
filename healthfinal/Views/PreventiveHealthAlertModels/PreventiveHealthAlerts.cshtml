@@ -1,0 +1,132 @@
+﻿@model IEnumerable<UniversityHealthInsurance.Models.PreventiveHealthAlertModel>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Preventive Health Alerts</title>
+    <style>
+        body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f0f8ff;
+        padding: 40px;
+        }
+
+        h2 {
+        text-align: center;
+        color: #2e4053;
+        margin-bottom: 30px;
+        }
+
+        .alert-container {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 20px;
+        }
+
+        .alert-card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        border-left: 6px solid #3498db;
+        position: relative;
+        }
+
+        .alert-card h3 {
+        margin: 0 0 10px;
+        color: #2c3e50;
+        }
+
+        .alert-card p {
+        margin: 5px 0;
+        color: #555;
+        }
+
+        .btn-done {
+        margin-top: 12px;
+        background-color: #27ae60;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        }
+
+        .btn-done:hover {
+        background-color: #1e8449;
+        }
+
+        .alert-card.done {
+        background-color: #eafaf1;
+        border-left-color: #2ecc71;
+        }
+
+        .done-text {
+        color: #2ecc71;
+        font-weight: bold;
+        margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Preventive Health Alerts</h2>
+
+    <div class="alert-container" id="alertContainer">
+        @foreach (var item in Model)
+        {
+            <div class="alert-card">
+                <h3>   @Html.DisplayFor(modelItem => item.AlertName)</h3>
+                <p><strong>Type:</strong>  @Html.DisplayFor(modelItem => item.AlertType) </p>
+                <p><strong>Date:</strong>   @Html.DisplayFor(modelItem => item.AlertDate)</p>
+                <button class="btn-done" onclick="markAsDone(this)">Mark as Done</button>
+            </div>
+
+        }
+
+
+        
+    </div>
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="home-button">Home</a>
+
+
+    <script>
+        // const alerts = [
+        //   { title: "Flu Vaccine", date: "2025-05-10", type: "Vaccination" },
+        //   { title: "Annual Check-up", date: "2025-06-01", type: "Medical Check" },
+        //   { title: "Blood Test", date: "2025-05-20", type: "Lab" }
+        // ];
+
+        // const container = document.getElementById("alertContainer");
+
+        // alerts.forEach((alert, index) => {
+        //   const card = document.createElement("div");
+        //   card.className = "alert-card";
+        //   card.innerHTML = `
+        //     <h3>${alert.title}</h3>
+        //     <p><strong>Type:</strong> ${alert.type}</p>
+        //     <p><strong>Date:</strong> ${new Date(alert.date).toDateString()}</p>
+        //     <button class="btn-done" onclick="markAsDone(this)">Mark as Done</button>
+        //   `;
+        //   container.appendChild(card);
+        // });
+
+        function markAsDone(button) {
+          const card = button.closest(".alert-card");
+          card.classList.add("done");
+          button.remove();
+          const text = document.createElement("p");
+          text.className = "done-text";
+          text.innerText = "✅ Marked as Done";
+          card.appendChild(text);
+        }
+    </script>
+
+</body>
+</html>

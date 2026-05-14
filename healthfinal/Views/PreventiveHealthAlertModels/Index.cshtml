@@ -1,0 +1,59 @@
+﻿@model IEnumerable<UniversityHealthInsurance.Models.PreventiveHealthAlertModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Preventive Health Alert</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AlertName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AlertType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AlertDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.User)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.AlertName)
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AlertType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AlertDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.User.Email)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.AlertID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.AlertID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.AlertID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

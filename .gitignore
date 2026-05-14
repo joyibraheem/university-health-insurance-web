@@ -1,0 +1,18 @@
+## Build / IDE
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+.idea/
+
+## Local secrets (use User Secrets instead)
+**/appsettings.*.local.json
+secrets.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Archives (optional — keep migrations as source)
+*.rar

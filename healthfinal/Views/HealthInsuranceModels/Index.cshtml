@@ -1,0 +1,54 @@
+﻿@model IEnumerable<UniversityHealthInsurance.Models.HealthInsuranceModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Manage Insurance</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PolicyDetails)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ExpiryDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.User)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PolicyDetails)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExpiryDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+                <td>
+                    @(item.User != null ? item.User.Email : "Unknown")
+                </td>
+
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.InsuranceID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.InsuranceID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.InsuranceID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

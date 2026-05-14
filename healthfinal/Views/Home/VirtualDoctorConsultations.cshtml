@@ -1,0 +1,147 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Virtual Doctor Consultation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f3f6fb;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 14px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+            .btn-start:hover {
+                background-color: #2980b9;
+            }
+
+        .status-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: #ecf9f1;
+            border-left: 5px solid #2ecc71;
+            border-radius: 12px;
+            display: none;
+        }
+
+            .status-box p {
+                margin: 5px 0;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Book a Virtual Consultation</h2>
+
+        <form id="consultForm">
+            <div class="form-group">
+                <label>Select Doctor</label>
+                <select id="doctor">
+                    <option value="">Choose a doctor</option>
+                    <option>Dr. Ahmed Ibrahim</option>
+                    <option>Dr. Nour El-Din</option>
+                    <option>Dr. Fatma Mostafa</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Consultation Type</label>
+                <select id="type">
+                    <option value="">Select type</option>
+                    <option value="video">Video Call</option>
+                    <option value="chat">Chat</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Consultation Date & Time</label>
+                <input type="datetime-local" id="datetime" />
+            </div>
+
+            <button type="submit" class="btn-start">Start Consultation</button>
+        </form>
+
+        <div class="status-box" id="statusBox">
+            <h3>Consultation Scheduled ✅</h3>
+            <p><strong>Doctor:</strong> <span id="sDoctor"></span></p>
+            <p><strong>Type:</strong> <span id="sType"></span></p>
+            <p><strong>Date & Time:</strong> <span id="sDateTime"></span></p>
+        </div>
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    </div>
+
+    <script>
+        const form = document.getElementById("consultForm");
+        const box = document.getElementById("statusBox");
+
+        form.addEventListener("submit", function(e) {
+          e.preventDefault();
+
+          const doctor = document.getElementById("doctor").value;
+          const type = document.getElementById("type").value;
+          const datetime = document.getElementById("datetime").value;
+
+          if (!doctor  !type  !datetime) {
+            alert("Please fill all fields.");
+            return;
+          }
+
+          document.getElementById("sDoctor").textContent = doctor;
+          document.getElementById("sType").textContent = type === "video" ? "Video Call" : "Chat";
+          document.getElementById("sDateTime").textContent = new Date(datetime).toLocaleString();
+
+          box.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

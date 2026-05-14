@@ -1,0 +1,134 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome to University Health Insurance</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .welcome-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+            .welcome-container h1 {
+                color: #2c3e50;
+                margin-bottom: 20px;
+                font-size: 2.5rem;
+            }
+
+            .welcome-container p {
+                color: #555;
+                font-size: 18px;
+                margin-bottom: 30px;
+            }
+
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background-color: #f7f9fc;
+            border-left: 5px solid #3498db;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s ease;
+        }
+
+            .info-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .info-card h3 {
+                margin: 0 0 10px;
+                font-size: 20px;
+                color: #34495e;
+            }
+
+            .info-card p {
+                margin: 0;
+                font-size: 16px;
+                color: #666;
+            }
+
+         fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+            .home-button:hover {
+                background-color: #2980b9;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-container">
+        <h1>Welcome to Your Health Portal!</h1>
+        <p>Stay updated with your health insurance, consultations, and preventive care alerts.</p>
+
+        <div class="card-group">
+            <div class="info-card">
+                <h3>🔔 Notifications</h3>
+                <p>Check latest updates and alerts.</p> 
+            </div>
+            <div class="info-card">
+                <h3>🩺 Virtual Consultations</h3>
+                <p>Book or review your appointments.</p>
+            </div>
+            <div class="info-card">
+                <h3>🛡️ Insurance Status</h3>
+                <p>Manage and renew your policies.</p>
+            </div>
+        </div>
+        
+        <a asp-area="" asp-controller="UserModels" asp-action="Login" class="home-button">Go to Login Page</a>
+    </div>
+
+</body>
+</html>
+

@@ -1,0 +1,141 @@
+﻿@model IEnumerable<UniversityHealthInsurance.Models.HealthInsuranceModel>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Insurance Cards</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #e8f4f8;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2e4053;
+            margin-bottom: 40px;
+        }
+
+        .card-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .insurance-card {
+            background: linear-gradient(to bottom right, #dff9fb, #c7ecee);
+            border: 2px solid #7ed6df;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s ease;
+        }
+
+            .insurance-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 16px 30px rgba(0,0,0,0.2);
+            }
+
+        .insurance-icon {
+            font-size: 30px;
+            color: #0984e3;
+            margin-bottom: 10px;
+        }
+
+        .insurance-card h3 {
+            margin: 10px 0;
+            color: #130f40;
+        }
+
+        .insurance-card p {
+            margin: 6px 0;
+            color: #34495e;
+        }
+
+        .btn-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn-create,
+        .btn-edit {
+            background-color: #00a8ff;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+            .btn-create:hover {
+                background-color: #0097e6;
+            }
+
+        .btn-edit {
+            background-color: #27ae60;
+        }
+
+            .btn-edit:hover {
+                background-color: #1e8449;
+            }
+
+        .home-button {
+            margin-top: 30px;
+            display: block;
+            text-align: center;
+            background-color: #636e72;
+            color: white;
+            padding: 12px 20px;
+            width: 200px;
+            border-radius: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+            .home-button:hover {
+                background-color: #2d3436;
+            }
+    </style>
+</head>
+<body>
+
+    <h2>Your Health Insurance Information</h2>
+
+    <div class="card-container">
+        @foreach (var item in Model)
+        {
+            <div class="insurance-card">
+                <div class="insurance-icon">🩺</div>
+
+                <h3><strong>Policy:</strong> @Html.DisplayFor(modelItem => item.PolicyDetails)</h3>
+                <p><strong>Expiry Date:</strong> @Html.DisplayFor(modelItem => item.ExpiryDate)</p>
+                <p><strong>Status:</strong> @Html.DisplayFor(modelItem => item.Status)</p>
+                <p><strong>User Email:</strong> @Html.DisplayFor(modelItem => item.User.Email)</p>
+
+                <div class="btn-actions">
+                    <a asp-action="Create" class="btn-create">➕ Create</a>
+                    <a asp-action="Edit" asp-route-id="@item.InsuranceID" class="btn-edit">✏️ Edit</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="home-button">🏠 Home</a>
+
+</body>
+</html>

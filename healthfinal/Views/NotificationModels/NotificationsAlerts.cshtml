@@ -1,0 +1,231 @@
+﻿<!--
+   
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Notifications</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9f9f9;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .notifications {
+            max-width: 800px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .notification {
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            color: #fff;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info {
+            background-color: #3498db;
+        }
+
+        .warning {
+            background-color: #f39c12;
+        }
+
+        .danger {
+            background-color: #e74c3c;
+        }
+
+        .notification span {
+            font-size: 16px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+            .close-btn:hover {
+                opacity: 0.8;
+            }
+    </style>
+</head>
+<body>
+
+    <h2>Notifications & Alerts</h2>
+
+    <div class="notifications" id="notifications">
+        @foreach (var item in Model)
+        {
+            <div class="alert-card">
+                <h3>  <strong>Notification Message:</strong> @Html.DisplayFor(modelItem => item.NotificationMessage)</h3>
+                <p>  @Html.DisplayFor(modelItem => item.NotificationDate) </p>
+                <p>   @Html.DisplayFor(modelItem => item.Status)</p>
+                
+                
+            </div>
+
+        }
+
+        <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    </div>
+
+    
+    <script>
+        const notificationsData = [
+          { type: 'info', message: 'You have a new message from your doctor.' },
+          { type: 'warning', message: 'Your health insurance will expire soon.' },
+          { type: 'danger', message: 'Urgent: Schedule your vaccination today!' }
+        ];
+
+        const container = document.getElementById('notifications');
+
+        notificationsData.forEach((n, index) => {
+          const div = document.createElement('div');
+          div.className = notification ${n.type};
+          div.innerHTML = `
+            <span>${n.message}</span>
+            <button class="close-btn" onclick="removeNotification(this)">×</button>
+          `;
+          container.appendChild(div);
+        });
+
+        function removeNotification(button) {
+          const notification = button.closest('.notification');
+          notification.remove();
+        }
+    </script>
+
+</body>
+</html>
+-->
+@model IEnumerable<UniversityHealthInsurance.Models.NotificationModel>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Notifications</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f8ff;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2e4053;
+            margin-bottom: 30px;
+        }
+
+        .alert-container {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .alert-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid #f39c12;
+            position: relative;
+        }
+
+        .alert-card h3 {
+            margin: 0 0 10px;
+            color: #2c3e50;
+        }
+
+        .alert-card p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .btn-done {
+            margin-top: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn-done:hover {
+            background-color: #1e8449;
+        }
+
+        .alert-card.done {
+            background-color: #eafaf1;
+            border-left-color: #2ecc71;
+        }
+
+        .done-text {
+            color: #2ecc71;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Notifications & Alerts</h2>
+
+    <div class="alert-container" id="notifications">
+        @foreach (var item in Model)
+        {
+            <div class="alert-card">
+                <h3><strong>Message:</strong> @Html.DisplayFor(modelItem => item.NotificationMessage)</h3>
+                <p><strong>Date:</strong> @Html.DisplayFor(modelItem => item.NotificationDate)</p>
+                <p><strong>Status:</strong> @Html.DisplayFor(modelItem => item.Status)</p>
+            </div>
+        }
+
+        
+    </div>
+    
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="home-button">Home</a>
+
+    <script>
+        function markAsDone(button) {
+            const card = button.closest(".alert-card");
+            card.classList.add("done");
+            button.remove();
+            const text = document.createElement("p");
+            text.className = "done-text";
+            text.innerText = "✅ Marked as Done";
+            card.appendChild(text);
+        }
+    </script>
+
+</body>
+</html>
